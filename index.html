@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f9f9fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06070a" media="(prefers-color-scheme: dark)">
 <title>Poof: Apps From Your Words</title>
 <meta name="description" content="Describe what you need, and Poof makes a small app for it on your iPhone. Trackers, timers, bill splitters, counters and simple games. No accounts, no ads, no tracking.">
 <link rel="canonical" href="https://ronnysmerino.github.io/poof-site/">
@@ -19,144 +19,687 @@
 <style>
 :root{
   color-scheme:light dark;
-  --bg:#ffffff;--surface:#f5f5f7;--fg:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;
-  --accent:#0a66e8;--accent-ink:#ffffff;
-  --frame:#1d1d1f;
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --bg:#f9f9fb;
+  --surface:#f0f2f6;
+  --card:#ffffff;
+  --fg:#0b0d12;
+  --fg-2:#4e5564;
+  --muted:#767e8f;
+  --line:rgba(11,13,18,.085);
+  --line-strong:rgba(11,13,18,.16);
+  --accent:#0066ff;
+  --accent-hover:#0052d4;
+  --ink-btn:#0b0d12;
+  --ink-btn-fg:#ffffff;
+  --glass-bg:rgba(255,255,255,.72);
+  --glass-border:rgba(255,255,255,.85);
+  --glass-ring:rgba(11,13,18,.08);
+  --glass-shadow:0 18px 40px -12px rgba(11,13,18,.18),0 2px 6px rgba(11,13,18,.06);
+  --grid-line:rgba(11,13,18,.045);
+  --slice-1:#2b2f3b;
+  --slice-2:#222631;
+  --slice-3:#1a1d26;
+  --slice-4:#13151c;
+  --slice-5:#0c0e13;
+  --font-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+  --font-text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+  --font-round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#000000;--surface:#161618;--fg:#f5f5f7;--muted:#a1a1a6;--line:#38383a;--accent:#4b9bff;--accent-ink:#000000;--frame:#2c2c2e}
+  :root{
+    --bg:#06070a;
+    --surface:#0d1017;
+    --card:#131722;
+    --fg:#f5f7fb;
+    --fg-2:#9ea6b8;
+    --muted:#747d91;
+    --line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.18);
+    --accent:#4c9aff;
+    --accent-hover:#73b1ff;
+    --ink-btn:#f5f7fb;
+    --ink-btn-fg:#06070a;
+    --glass-bg:rgba(22,26,37,.74);
+    --glass-border:rgba(255,255,255,.16);
+    --glass-ring:rgba(255,255,255,.08);
+    --glass-shadow:0 22px 48px -12px rgba(0,0,0,.65),0 2px 8px rgba(0,0,0,.35);
+    --grid-line:rgba(255,255,255,.045);
+    --slice-1:#3b4050;
+    --slice-2:#2e3240;
+    --slice-3:#232732;
+    --slice-4:#191c25;
+    --slice-5:#101218;
+  }
 }
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 var(--font);-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.022em}
-p{margin:0}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-9999px;top:8px;background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20}
-.skip:focus{left:8px}
-.muted{color:var(--muted)}
 
-/* Header */
-.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);
-  -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid transparent}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--fg);font-weight:600;font-size:19px}
-.brand:hover{text-decoration:none}
-.brand img{width:28px;height:28px;border-radius:7px}
-.top nav{display:flex;align-items:center;gap:28px;font-size:14px}
-.top nav a{color:var(--fg);opacity:.8}
-.top nav a:hover{opacity:1;text-decoration:none}
-.top nav .get{opacity:1;background:var(--accent);color:var(--accent-ink);padding:6px 14px;border-radius:999px;font-weight:600}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font:16.5px/1.55 var(--font-text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:clip;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--accent);text-decoration:none;transition:color .18s ease,opacity .18s ease}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+h1,h2,h3{
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:700;
+  letter-spacing:-.032em;
+  text-wrap:balance;
+}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.skip{
+  position:absolute;left:-9999px;top:10px;z-index:50;
+  background:var(--fg);color:var(--bg);
+  padding:8px 14px;border-radius:8px;font-size:14px;font-weight:600;
+}
+.skip:focus{left:12px}
+
+/* Sticky Glass Header */
+.site-header{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--line);
+}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--fg);font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.025em}
+.brand:hover{color:var(--fg);opacity:.85}
+.brand img{width:28px;height:28px;border-radius:7px;box-shadow:0 1px 4px rgba(11,13,18,.18)}
+.site-nav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500}
+.site-nav a{color:var(--fg-2)}
+.site-nav a:hover{color:var(--fg)}
+.site-nav .nav-dl{
+  background:var(--ink-btn);color:var(--ink-btn-fg);
+  padding:7px 16px;border-radius:999px;font-weight:600;font-size:13.5px;
+  transition:transform .18s ease,opacity .18s ease;
+}
+.site-nav .nav-dl:hover{color:var(--ink-btn-fg);opacity:.88;transform:translateY(-1px)}
+
+/* App Store Badge */
+.store-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  height:52px;padding:0 22px 0 17px;border-radius:14px;
+  background:#0b0d12;color:#fff;
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 10px 26px -10px rgba(11,13,18,.45);
+  transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease;
+}
+.store-badge:hover{background:#181c26;color:#fff;transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(11,13,18,.52)}
+@media (prefers-color-scheme:dark){
+  .store-badge{background:#fff;color:#06070a;border-color:rgba(255,255,255,.9);box-shadow:0 12px 30px -10px rgba(0,0,0,.7)}
+  .store-badge:hover{background:#eef1f6;color:#06070a}
+}
+.store-badge svg{width:22px;height:22px;margin-top:-2px;flex:none}
+.store-badge span{display:flex;flex-direction:column;line-height:1;text-align:left}
+.store-badge small{font-size:10.5px;letter-spacing:.02em;opacity:.78;font-weight:500}
+.store-badge b{font-family:var(--font-display);font-size:18.5px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+
+/* Extruded 3D iPhone Chassis (Stacked Rounded Slices) */
+.phone-3d{
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .48s cubic-bezier(.22,1,.36,1);
+  will-change:transform;
+}
+.p-shadow{
+  position:absolute;inset:12% 6% -6% 6%;
+  border-radius:46px;
+  background:radial-gradient(ellipse at center,rgba(11,13,18,.34) 0%,rgba(11,13,18,.12) 48%,transparent 75%);
+  filter:blur(24px);
+  transform:translateZ(-36px) translateY(18px);
+  pointer-events:none;
+}
+@media (prefers-color-scheme:dark){
+  .p-shadow{background:radial-gradient(ellipse at center,rgba(0,0,0,.72) 0%,rgba(0,0,0,.28) 52%,transparent 76%)}
+}
+.p-slice{
+  position:absolute;inset:0;
+  border-radius:44px;
+  pointer-events:none;
+}
+.p-slice.s5{transform:translateZ(-15px);background:var(--slice-5)}
+.p-slice.s4{transform:translateZ(-12px);background:var(--slice-4)}
+.p-slice.s3{transform:translateZ(-9px);background:var(--slice-3)}
+.p-slice.s2{transform:translateZ(-6px);background:var(--slice-2)}
+.p-slice.s1{transform:translateZ(-3px);background:var(--slice-1)}
+.p-face{
+  position:relative;
+  border-radius:44px;
+  padding:9px;
+  background:linear-gradient(155deg,#333846 0%,#151821 48%,#222633 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.28),0 2px 10px rgba(0,0,0,.22);
+  transform:translateZ(0);
+  transform-style:preserve-3d;
+}
+.p-screen{
+  position:relative;
+  border-radius:35px;
+  overflow:hidden;
+  background:#fff;
+  aspect-ratio:598 / 1300;
+}
+.p-screen img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:opacity .26s ease,transform .32s ease;
+}
+.p-screen img.is-switching{opacity:0;transform:scale(.985)}
+.p-sheen{
+  position:absolute;inset:0;border-radius:35px;
+  background:linear-gradient(125deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 26%,transparent 48%,rgba(255,255,255,.05) 100%);
+  pointer-events:none;
+  transform:translateZ(2px);
+}
+
+/* Frosted Liquid Glass 3D HUD Chip */
+.glass-hud{
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:saturate(180%) blur(22px);
+  backdrop-filter:saturate(180%) blur(22px);
+  border:1px solid var(--glass-ring);
+  box-shadow:inset 0 1px 0 var(--glass-border),var(--glass-shadow);
+  border-radius:18px;
+  padding:13px 18px;
+  transition:opacity .24s ease,transform .35s cubic-bezier(.22,1,.36,1);
+}
+.glass-hud small{
+  display:block;font-size:11px;font-weight:600;
+  color:var(--muted);margin-bottom:3px;letter-spacing:.01em;
+}
+.glass-hud strong{
+  display:block;font-family:var(--font-display);font-size:14.5px;
+  font-weight:600;color:var(--fg);line-height:1.3;
+}
 
 /* Hero */
-.hero{padding:72px 0 96px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(44px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em}
-.lead{font-size:clamp(19px,2vw,22px);line-height:1.45;color:var(--muted);max-width:34ch;margin-top:24px}
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:36px}
-.cta .muted{font-size:15px}
+.hero{
+  position:relative;
+  padding:42px 0 76px;
+  text-align:center;
+  overflow:clip;
+}
+.hero-bg-dome{
+  position:absolute;inset:-120px 0 auto;height:760px;pointer-events:none;
+  background:
+    radial-gradient(56% 52% at 50% 42%,rgba(0,102,255,.10) 0%,rgba(0,102,255,0) 70%),
+    radial-gradient(36% 32% at 64% 58%,rgba(56,189,248,.08) 0%,rgba(56,189,248,0) 70%);
+}
+@media (prefers-color-scheme:dark){
+  .hero-bg-dome{
+    background:
+      radial-gradient(56% 52% at 50% 42%,rgba(76,154,255,.16) 0%,rgba(76,154,255,0) 70%),
+      radial-gradient(36% 32% at 64% 58%,rgba(56,189,248,.09) 0%,rgba(56,189,248,0) 70%);
+  }
+}
+.hero-copy{position:relative;z-index:2;max-width:740px;margin:0 auto}
+.hero h1{
+  font-size:clamp(42px,5.6vw,70px);
+  line-height:.98;
+  letter-spacing:-.045em;
+  color:var(--fg);
+}
+.hero-sub{
+  font-size:clamp(17px,1.75vw,19.5px);
+  line-height:1.45;
+  color:var(--fg-2);
+  max-width:46ch;
+  margin:16px auto 0;
+  text-wrap:pretty;
+}
+.hero-actions{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  margin-top:22px;
+}
+.hero-meta{font-size:13px;color:var(--muted);font-weight:500}
 
-.badge{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 18px 0 14px;border-radius:11px;
-  background:#000;color:#fff;border:1px solid #a6a6a6}
-.badge:hover{text-decoration:none;background:#1d1d1f}
-.badge svg{width:24px;height:24px;margin-top:-3px}
-.badge span{display:flex;flex-direction:column;line-height:1}
-.badge small{font-size:11px;letter-spacing:.01em}
-.badge b{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+/* 3D Spatial Hero Stage */
+.hero-stage{
+  position:relative;
+  max-width:1040px;
+  height:472px;
+  margin:24px auto 0;
+  perspective:1800px;
+  transform-style:preserve-3d;
+}
+.stage-grid{
+  position:absolute;left:6%;right:6%;bottom:-32px;height:320px;
+  background-image:
+    linear-gradient(to right,var(--grid-line) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);
+  background-size:46px 46px;
+  transform:rotateX(72deg) translateZ(-120px);
+  -webkit-mask-image:radial-gradient(ellipse 68% 66% at 50% 45%,#000 18%,transparent 74%);
+  mask-image:radial-gradient(ellipse 68% 66% at 50% 45%,#000 18%,transparent 74%);
+  pointer-events:none;
+}
+.stage-scene{
+  position:relative;
+  width:100%;height:100%;
+  transform-style:preserve-3d;
+  --rx:0deg;--ry:0deg;
+}
 
-.phone{border-radius:44px;padding:9px;background:var(--frame);box-shadow:0 1px 2px rgba(0,0,0,.08),0 24px 48px -16px rgba(0,0,0,.25)}
-.phone img{border-radius:36px;width:100%}
-.demo{position:relative;max-width:320px;margin-left:auto;margin-right:24px}
-.ask{position:absolute;left:-88px;top:-18px;z-index:2;max-width:250px;padding:14px 16px;border-radius:16px;
-  background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px -12px rgba(0,0,0,.25);font-size:16px;line-height:1.35}
-.ask small{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-bottom:4px}
+.hero-phone-prompt{
+  position:absolute;
+  left:17%;top:46px;
+  width:184px;
+  transform:translateZ(-65px) rotateY(calc(16deg + var(--ry) * .6)) rotateX(calc(5deg + var(--rx) * .6));
+  opacity:.95;
+}
+.hero-phone-main{
+  position:absolute;
+  left:50%;top:4px;
+  width:214px;
+  margin-left:-107px;
+  transform:translateZ(10px) rotateY(calc(-11deg + var(--ry))) rotateX(calc(6deg + var(--rx)));
+  z-index:3;
+}
+.hero-phone-main.is-pulse{
+  transform:translateZ(18px) rotateY(calc(-4deg + var(--ry))) rotateX(calc(3deg + var(--rx))) scale(1.015);
+}
+
+.hero-cloud-3d{
+  position:absolute;
+  right:18%;top:2px;
+  width:186px;
+  transform:translateZ(95px) translate3d(calc(var(--ry) * 1.4px),calc(var(--rx) * -1.4px),0);
+  pointer-events:none;
+  z-index:5;
+  animation:float-cloud 6.5s ease-in-out infinite;
+}
+.hero-cloud-3d img{
+  width:100%;
+  filter:drop-shadow(0 28px 34px rgba(11,13,18,.22));
+}
+@media (prefers-color-scheme:dark){
+  .hero-cloud-3d img{filter:drop-shadow(0 28px 40px rgba(0,0,0,.72))}
+}
+
+.hud-prompt{
+  position:absolute;
+  left:5%;bottom:84px;
+  max-width:254px;
+  text-align:left;
+  transform:translateZ(72px) translate3d(calc(var(--ry) * 1px),calc(var(--rx) * -1px),0);
+  z-index:5;
+}
+.hud-prompt strong{text-wrap:balance}
+.hud-detail{
+  position:absolute;
+  right:8%;bottom:54px;
+  max-width:248px;
+  text-align:left;
+  transform:translateZ(78px) translate3d(calc(var(--ry) * 1.2px),calc(var(--rx) * -1.2px),0);
+  z-index:5;
+}
+
+/* Interactive 3D Switcher Dock */
+.hero-dock{
+  position:relative;z-index:8;
+  display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;
+  margin:14px auto 0;
+  padding:6px;
+  border-radius:999px;
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);
+  backdrop-filter:saturate(180%) blur(18px);
+  border:1px solid var(--line);
+  box-shadow:0 8px 24px -10px rgba(11,13,18,.12);
+}
+.dock-tab{
+  padding:8px 16px;
+  border-radius:999px;
+  font-size:13.5px;font-weight:600;
+  color:var(--fg-2);
+  transition:background-color .18s ease,color .18s ease,transform .18s ease;
+}
+.dock-tab:hover{color:var(--fg)}
+.dock-tab[aria-selected="true"]{
+  background:var(--ink-btn);
+  color:var(--ink-btn-fg);
+}
 
 /* Sections */
-section{padding:112px 0}
-.section-head{max-width:640px;margin-bottom:56px}
-.section-head h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08}
-.section-head p{font-size:19px;color:var(--muted);margin-top:16px}
-.band{background:var(--surface)}
+section{padding:116px 0}
+.band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 
-/* Steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;list-style:none;margin:0;padding:0}
-.steps .num{font-size:14px;font-weight:600;color:var(--accent)}
-.steps h3{font-size:24px;margin:6px 0 8px}
-.steps p{color:var(--muted)}
-.steps .phone{margin-top:32px;max-width:280px}
-
-/* Examples */
-.examples{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 32px}
-.examples h3{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.examples ul{list-style:none;margin:0;padding:0}
-.examples li{padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}
-
-/* Features */
-.split{display:grid;grid-template-columns:320px 1fr;gap:80px;align-items:center}
-.split .phone{max-width:300px}
-.features{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:0}
-.features div{padding:22px 0;border-top:1px solid var(--line)}
-.features dt{font-weight:600;font-size:18px}
-.features dd{margin:4px 0 0;color:var(--muted)}
-
-/* Privacy */
-.privacy{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.privacy h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08}
-.privacy p{font-size:19px;color:var(--muted);margin-top:16px}
-.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-.facts li{padding:18px 0;border-bottom:1px solid var(--line);font-weight:600;display:flex;align-items:center;gap:10px}
-.facts svg{width:20px;height:20px;color:var(--accent);flex:none}
-
-/* Pricing */
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:860px}
-.plan{border:1px solid var(--line);border-radius:20px;padding:32px}
-.plan.pro{border:2px solid var(--accent);padding:31px}
-.plan h3{font-size:24px}
-.plan .price{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:8px 0 24px}
-.plan .price span{font-size:16px;font-weight:400;letter-spacing:0;color:var(--muted);margin-left:6px}
-.plan ul{list-style:none;margin:0;padding:0}
-.plan li{padding:10px 0;border-top:1px solid var(--line)}
-
-/* Closing */
-.closing{text-align:center;padding:120px 0}
-.closing img{width:88px;height:88px;border-radius:20px;margin:0 auto 28px}
-.closing h2{font-size:clamp(36px,5vw,56px);line-height:1.05}
-.closing .cta{justify-content:center;margin-top:32px}
-.fineprint{font-size:14px;color:var(--muted);max-width:60ch;margin:48px auto 0}
-
-footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
-footer a{color:var(--muted)}
-footer a:hover{color:var(--fg)}
-
-/* Smaller screens */
-@media (max-width:920px){
-  .hero{padding:48px 0 80px}
-  .hero .wrap{grid-template-columns:1fr;gap:64px}
-  .demo{margin:0 auto;max-width:300px;left:28px}
-  .ask{left:-72px;top:-18px;max-width:210px;font-size:15px}
-  .steps{grid-template-columns:1fr;gap:72px}
-  .steps .phone{max-width:300px}
-  .examples{grid-template-columns:1fr 1fr}
-  .split{grid-template-columns:1fr;gap:56px}
-  .split .phone{margin:0 auto;order:2}
-  .privacy{grid-template-columns:1fr;gap:40px}
-  .top nav .opt{display:none}
+/* Section 2: How It Works (Sculptural Open-Air 3D Gallery) */
+.how-head{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;
+  margin-bottom:64px;
 }
-@media (max-width:600px){
+.how-head h2{font-size:clamp(34px,4.6vw,54px);line-height:1.03}
+.how-head p{font-size:18px;color:var(--fg-2);line-height:1.55;max-width:38ch;text-wrap:pretty}
+
+.gallery-3d{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:40px;
+}
+.gallery-item{display:flex;flex-direction:column}
+.vignette-stage{
+  position:relative;
+  height:342px;
+  overflow:hidden;
+  border-radius:26px;
+  background:radial-gradient(80% 70% at 50% 25%,var(--surface) 0%,var(--bg) 100%);
+  border:1px solid var(--line);
+  padding:26px 24px 0;
+  display:flex;justify-content:center;align-items:flex-start;
+  perspective:1200px;
+}
+.vignette-stage .phone-3d{width:236px;flex:none}
+.gallery-item:nth-child(1) .phone-3d{transform:rotateY(8deg) rotateX(3deg)}
+.gallery-item:nth-child(2) .phone-3d{transform:rotateY(0deg) rotateX(4deg)}
+.gallery-item:nth-child(3) .phone-3d{transform:rotateY(-8deg) rotateX(3deg)}
+.gallery-item:hover .phone-3d{transform:rotateY(0deg) rotateX(0deg) translateY(-6px)}
+.vignette-meta{margin-top:22px;display:flex;align-items:baseline;gap:14px}
+.step-num-quiet{
+  font-family:var(--font-round);
+  font-size:15px;font-weight:700;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  flex:none;
+}
+.vignette-meta h3{font-size:21px;margin-bottom:5px}
+.vignette-meta p{font-size:15.5px;color:var(--fg-2);line-height:1.5}
+
+/* Section 3: What You Can Make (Editorial Split + 3D Liquid Glass Blocks) */
+.examples-split{
+  display:grid;grid-template-columns:.88fr 1.12fr;gap:64px;align-items:start;
+}
+.examples-lead{position:sticky;top:96px}
+.examples-lead h2{font-size:clamp(34px,4.5vw,52px);line-height:1.04}
+.examples-lead p{font-size:18px;color:var(--fg-2);margin-top:16px;max-width:34ch;text-wrap:pretty}
+.blocks-3d-stage{
+  margin-top:34px;
+  perspective:1200px;
+  max-width:380px;
+}
+.blocks-3d-stage img{
+  width:100%;
+  transform:rotateY(calc(-6deg + var(--ry,0deg) * .6)) rotateX(calc(5deg + var(--rx,0deg) * .6));
+  transition:transform .4s cubic-bezier(.22,1,.36,1);
+  filter:drop-shadow(0 28px 38px rgba(11,13,18,.14));
+  animation:float-soft 7s ease-in-out infinite;
+}
+@media (prefers-color-scheme:dark){
+  .blocks-3d-stage img{filter:drop-shadow(0 30px 44px rgba(0,0,0,.65))}
+}
+
+.prompt-index{display:flex;flex-direction:column;gap:36px}
+.prompt-group h3{
+  font-size:13.5px;font-weight:600;color:var(--muted);
+  letter-spacing:.01em;padding-bottom:12px;border-bottom:1px solid var(--line-strong);
+}
+.prompt-group li{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:15px 4px;
+  border-bottom:1px solid var(--line);
+  font-size:18px;font-weight:500;color:var(--fg);
+  transition:padding-left .2s ease,color .2s ease;
+}
+.prompt-group li::after{
+  content:"↗";font-size:14px;color:var(--muted);opacity:0;
+  transform:translateX(-6px);
+  transition:opacity .2s ease,transform .2s ease;
+}
+.prompt-group li:hover{padding-left:8px;color:var(--accent)}
+.prompt-group li:hover::after{opacity:1;transform:translateX(0);color:var(--accent)}
+
+/* Section 4: Native to iOS (3D Water Hardware + Spec Sheet) */
+.features-split{
+  display:grid;grid-template-columns:360px 1fr;gap:76px;align-items:center;
+}
+.water-3d-stage{
+  position:relative;
+  display:flex;justify-content:center;
+  perspective:1400px;
+  padding:16px 0;
+}
+.water-3d-stage .phone-3d{
+  width:274px;
+  transform:rotateY(calc(13deg + var(--ry,0deg) * .7)) rotateX(calc(5deg + var(--rx,0deg) * .7));
+}
+.water-3d-stage:hover .phone-3d{transform:rotateY(4deg) rotateX(2deg)}
+.health-hud{
+  position:absolute;
+  right:-18px;bottom:84px;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:10px 15px;border-radius:999px;
+  transform:translateZ(68px);
+}
+.health-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:#ff2d55;box-shadow:0 0 0 4px rgba(255,45,85,.18);
+  flex:none;
+}
+.health-hud span{font-size:13px;font-weight:600;color:var(--fg)}
+
+.spec-copy h2{font-size:clamp(34px,4.4vw,50px);line-height:1.05}
+.spec-copy .spec-sub{font-size:18px;color:var(--fg-2);margin-top:12px;margin-bottom:36px}
+.spec-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:0 44px;
+  border-top:1px solid var(--line-strong);
+}
+.spec-item{
+  padding:22px 0;
+  border-bottom:1px solid var(--line);
+}
+.spec-item dt{
+  font-family:var(--font-display);font-size:17.5px;font-weight:600;color:var(--fg);
+}
+.spec-item dd{
+  margin:5px 0 0;font-size:15px;color:var(--fg-2);line-height:1.5;
+}
+
+/* Section 5: Privacy Keynote Obsidian Showcase + 3D Crystal Vault */
+.privacy-keynote{
+  position:relative;overflow:hidden;
+  background:#05070c;
+  color:#f5f7fb;
+  padding:116px 0 100px;
+}
+.privacy-dome{
+  position:absolute;inset:-220px auto auto 50%;width:1100px;height:760px;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,rgba(32,120,255,.16) 0%,rgba(16,185,129,.09) 42%,transparent 70%);
+  pointer-events:none;
+}
+.privacy-stage{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center;
+}
+.vault-3d{
+  position:relative;display:flex;justify-content:center;
+  perspective:1200px;
+}
+.vault-3d img{
+  width:100%;max-width:420px;
+  transform:rotateY(calc(-5deg + var(--ry,0deg) * .7)) rotateX(calc(4deg + var(--rx,0deg) * .7));
+  transition:transform .4s cubic-bezier(.22,1,.36,1);
+  animation:float-soft 8s ease-in-out infinite;
+}
+.privacy-copy h2{
+  font-size:clamp(34px,4.5vw,54px);line-height:1.04;color:#fff;
+}
+.privacy-copy p{
+  font-size:18.5px;color:#a8b2c6;margin-top:20px;max-width:42ch;line-height:1.55;text-wrap:pretty;
+}
+.privacy-link{
+  display:inline-flex;align-items:center;gap:7px;
+  margin-top:26px;color:#75b6ff;font-weight:600;font-size:16px;
+}
+.privacy-link:hover{color:#a8d0ff}
+
+.commit-bar{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  margin-top:72px;
+  border-top:1px solid rgba(255,255,255,.12);
+}
+.commit-cell{
+  padding:28px 24px 8px 0;
+}
+.commit-cell strong{
+  display:block;font-family:var(--font-display);font-size:18px;font-weight:600;color:#fff;margin-bottom:4px;
+}
+.commit-cell span{
+  display:block;font-size:14px;color:#8e99af;line-height:1.45;
+}
+
+/* Section 6: Tactile Hardware Pricing Plates */
+.pricing-head{text-align:center;max-width:600px;margin:0 auto 56px}
+.pricing-head h2{font-size:clamp(34px,4.6vw,52px);line-height:1.05}
+.pricing-head p{font-size:18.5px;color:var(--fg-2);margin-top:12px}
+
+.passes{
+  display:grid;grid-template-columns:1fr 1fr;gap:28px;
+  max-width:860px;margin:0 auto;
+  perspective:1400px;
+}
+.pass{
+  position:relative;
+  display:flex;flex-direction:column;
+  border-radius:28px;
+  padding:38px 36px;
+  transition:transform .38s cubic-bezier(.22,1,.36,1),box-shadow .38s ease;
+  transform-style:preserve-3d;
+}
+.pass:hover{transform:translateY(-6px) rotateX(2.5deg)}
+.pass.ceramic{
+  background:linear-gradient(160deg,var(--card) 0%,var(--surface) 100%);
+  border:1px solid var(--line-strong);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 20px 44px -18px rgba(11,13,18,.12);
+}
+@media (prefers-color-scheme:dark){
+  .pass.ceramic{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 48px -18px rgba(0,0,0,.6)}
+}
+.pass.obsidian{
+  background:
+    radial-gradient(110% 80% at 85% 0%,rgba(0,102,255,.32) 0%,transparent 60%),
+    linear-gradient(155deg,#171c29 0%,#0b0e15 100%);
+  border:1px solid rgba(255,255,255,.18);
+  color:#f5f7fb;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 28px 60px -18px rgba(11,13,18,.42);
+}
+.pass h3{font-size:24px}
+.pass-price{
+  display:flex;align-items:baseline;gap:10px;
+  font-family:var(--font-round);font-size:44px;font-weight:700;letter-spacing:-.035em;
+  font-variant-numeric:tabular-nums;
+  margin:14px 0 6px;
+}
+.pass-price span{font-family:var(--font-text);font-size:15px;font-weight:500;letter-spacing:0;opacity:.68}
+.pass-desc{font-size:15px;opacity:.76;margin-bottom:28px}
+.pass ul{
+  border-top:1px solid var(--line);
+  padding-top:20px;margin-bottom:32px;flex:1;
+}
+.pass.obsidian ul{border-color:rgba(255,255,255,.14)}
+.pass li{
+  display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15.5px;
+}
+.pass li svg{width:17px;height:17px;flex:none;opacity:.85}
+.pass-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:48px;border-radius:14px;font-weight:600;font-size:15px;
+  transition:transform .18s ease,opacity .18s ease,background-color .18s ease;
+}
+.pass-btn.subtle{background:var(--ink-btn);color:var(--ink-btn-fg)}
+.pass-btn.subtle:hover{color:var(--ink-btn-fg);opacity:.88;transform:translateY(-1px)}
+.pass-btn.bright{background:#ffffff;color:#0b0d12}
+.pass-btn.bright:hover{background:#edf1f8;color:#0b0d12;transform:translateY(-1px)}
+
+/* Closing CTA */
+.closing{text-align:center;padding:108px 0 96px}
+.closing-cloud{
+  width:154px;margin:0 auto 20px;
+  animation:float-cloud 6.5s ease-in-out infinite;
+}
+.closing-cloud img{
+  width:100%;
+  filter:drop-shadow(0 22px 28px rgba(11,13,18,.18));
+}
+.closing h2{font-size:clamp(36px,5vw,58px);line-height:1.03}
+.closing-sub{font-size:19px;color:var(--fg-2);margin-top:10px}
+.closing .hero-actions{margin-top:28px}
+.fineprint{
+  font-size:13.5px;color:var(--muted);max-width:60ch;margin:40px auto 0;line-height:1.55;text-wrap:pretty;
+}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--line);padding:30px 0 44px;font-size:14px;color:var(--muted)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+.footer-brand{display:flex;align-items:center;gap:10px;color:var(--fg-2)}
+.footer-brand img{width:22px;height:22px;border-radius:5px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:10px 24px}
+.site-footer nav a{color:var(--muted);font-weight:500}
+.site-footer nav a:hover{color:var(--fg)}
+
+/* Keyframes & Motion */
+@keyframes float-cloud{0%,100%{transform:translateZ(95px) translateY(0)}50%{transform:translateZ(95px) translateY(-10px)}}
+@keyframes float-soft{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero-stage{height:510px}
+  .hero-phone-prompt{left:8%;width:186px}
+  .hero-phone-main{width:232px;margin-left:-116px}
+  .hero-cloud-3d{right:7%;width:176px}
+  .hud-prompt{left:2%;max-width:226px}
+  .hud-detail{right:2%;max-width:226px}
+  .how-head,.examples-split,.features-split,.privacy-stage{grid-template-columns:1fr;gap:40px}
+  .examples-lead{position:static}
+  .gallery-3d{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  .gallery-item:nth-child(n) .phone-3d{transform:none}
+  .water-3d-stage{order:2}
+  .commit-bar{grid-template-columns:1fr 1fr;gap:16px}
+  .site-nav .opt{display:none}
+}
+@media (max-width:680px){
+  .wrap{padding:0 20px}
   section{padding:80px 0}
-  .section-head{margin-bottom:40px}
-  .examples,.features,.plans,.facts{grid-template-columns:1fr}
-  .demo{max-width:260px;left:36px}
-  .ask{left:-84px;top:-18px;max-width:190px}
-  .phone{border-radius:40px;padding:8px}.phone img{border-radius:32px}
-  .plan{padding:26px}.plan.pro{padding:25px}
+  .hero{padding:34px 0 60px}
+  .hero-stage{height:auto;margin-top:26px;perspective:1200px}
+  .stage-grid,.hero-phone-prompt,.hud-detail{display:none}
+  .stage-scene{display:flex;flex-direction:column;align-items:center}
+  .hud-prompt{
+    position:relative;left:auto;bottom:auto;
+    transform:none;max-width:310px;width:100%;text-align:center;
+    margin:0 auto 16px;padding:10px 16px;border-radius:14px;
+  }
+  .hero-phone-main{
+    position:relative;left:auto;top:auto;margin-left:0;
+    width:240px;transform:rotateY(-4deg) rotateX(2deg);
+  }
+  .hero-cloud-3d{
+    position:absolute;right:2px;top:64px;
+    width:96px;margin:0;transform:none;z-index:6;
+    animation:float-soft 6.5s ease-in-out infinite;
+  }
+  .hero-dock{margin-top:18px;border-radius:18px;max-width:340px}
+  .dock-tab{padding:7px 12px;font-size:13px}
+  .spec-list,.passes,.commit-bar{grid-template-columns:1fr}
+  .health-hud{right:8px;bottom:34px}
+  .privacy-keynote{padding:80px 0}
+  .pass{padding:30px 26px}
+  .vignette-stage{height:320px}
+  .vignette-stage .phone-3d{width:222px}
 }
 </style>
 </head>
@@ -164,188 +707,411 @@ footer a:hover{color:var(--fg)}
 <a class="skip" href="#main">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM14 5.2c.7-.8 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></symbol>
-  <symbol id="check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.4l2.7 2.6L14 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM14 5.2c.7-.8 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5L15.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<header class="top">
+<header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="img/apple-touch-icon.png" alt="">Poof</a>
-    <nav aria-label="Main">
+    <a class="brand" href="index.html"><img src="img/apple-touch-icon.png" width="28" height="28" alt="">Poof</a>
+    <nav class="site-nav" aria-label="Main">
       <a class="opt" href="#how">How it works</a>
       <a class="opt" href="#examples">Examples</a>
       <a class="opt" href="#pricing">Pricing</a>
       <a href="support.html">Support</a>
-      <a class="get" href="https://apps.apple.com/app/id6826961087">Get the app</a>
+      <a class="nav-dl" href="https://apps.apple.com/app/id6826961087">Download</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-<div class="hero">
+<section class="hero">
+  <div class="hero-bg-dome" aria-hidden="true"></div>
   <div class="wrap">
-    <div>
-      <h1>Make a small app just by asking.</h1>
-      <p class="lead">Describe what you need, like a water log or a way to split a dinner bill, and Poof makes the app on your iPhone in seconds.</p>
-      <div class="cta">
-        <a class="badge" href="https://apps.apple.com/app/id6826961087" aria-label="Download on the App Store">
-          <svg aria-hidden="true"><use href="#apple"/></svg>
+    <div class="hero-copy">
+      <h1>Make a small app<br>just by asking.</h1>
+      <p class="hero-sub">Describe what you need—a water log, a focus timer, or a way to split a bill—and Poof builds a native app on your iPhone in seconds.</p>
+      <div class="hero-actions">
+        <a class="store-badge" href="https://apps.apple.com/app/id6826961087" aria-label="Download on the App Store">
+          <svg aria-hidden="true"><use href="#i-apple"/></svg>
           <span><small>Download on the</small><b>App Store</b></span>
         </a>
-        <span class="muted">Free to try. For iPhone.</span>
+        <p class="hero-meta">Free to try · iOS 26 · Apple Intelligence</p>
       </div>
     </div>
-    <figure class="demo" style="margin-top:0;margin-bottom:0">
-      <p class="ask"><small>You asked</small>“Split this receipt by who ordered what.”</p>
-      <div class="phone"><img src="img/receipt-splitter.jpg" width="598" height="1300" alt="The Receipt Splitter app Poof made: scanned receipt items with prices, and the people splitting the bill."></div>
-    </figure>
+
+    <div class="hero-stage" id="hero-stage">
+      <div class="stage-grid" aria-hidden="true"></div>
+      <div class="stage-scene" id="hero-scene">
+        <div class="glass-hud hud-prompt">
+          <small>You asked</small>
+          <strong id="hud-prompt-text">“Split this receipt by who ordered what”</strong>
+        </div>
+
+        <div class="phone-3d hero-phone-prompt" aria-hidden="true">
+          <div class="p-shadow"></div>
+          <span class="p-slice s5"></span><span class="p-slice s4"></span><span class="p-slice s3"></span><span class="p-slice s2"></span><span class="p-slice s1"></span>
+          <div class="p-face">
+            <div class="p-screen"><img src="img/prompt.jpg" width="598" height="1300" alt=""></div>
+            <div class="p-sheen"></div>
+          </div>
+        </div>
+
+        <div class="phone-3d hero-phone-main" id="hero-main-phone">
+          <div class="p-shadow"></div>
+          <span class="p-slice s5"></span><span class="p-slice s4"></span><span class="p-slice s3"></span><span class="p-slice s2"></span><span class="p-slice s1"></span>
+          <div class="p-face">
+            <div class="p-screen">
+              <img id="hero-screen-img" src="img/receipt-splitter.jpg" width="598" height="1300" alt="Receipt Splitter mini-app generated by Poof">
+            </div>
+            <div class="p-sheen"></div>
+          </div>
+        </div>
+
+        <div class="hero-cloud-3d" aria-hidden="true">
+          <img src="img/3d-cloud.png" width="768" height="768" alt="">
+        </div>
+
+        <div class="glass-hud hud-detail">
+          <small>Built on iPhone</small>
+          <strong id="hud-detail-text">Receipt Splitter · 5 items · $77.50</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-dock" role="tablist" aria-label="Preview generated apps">
+      <button class="dock-tab" role="tab" aria-selected="true"
+              data-img="img/receipt-splitter.jpg"
+              data-alt="Receipt Splitter mini-app generated by Poof"
+              data-prompt="“Split this receipt by who ordered what”"
+              data-detail="Receipt Splitter · 5 items · $77.50">Receipt Splitter</button>
+      <button class="dock-tab" role="tab" aria-selected="false"
+              data-img="img/water.jpg"
+              data-alt="Water tracker mini-app with Apple Health sync"
+              data-prompt="“A water log with a reminder”"
+              data-detail="Water · 59.5 fl oz · Apple Health">Water Log</button>
+      <button class="dock-tab" role="tab" aria-selected="false"
+              data-img="img/focus-timer.jpg"
+              data-alt="Focus timer mini-app counting down 25 minutes"
+              data-prompt="“A focus timer, 25 on and 5 off”"
+              data-detail="Focus Timer · 24:48 · Lock Screen">Focus Timer</button>
+      <button class="dock-tab" role="tab" aria-selected="false"
+              data-img="img/my-apps.jpg"
+              data-alt="My Apps shelf listing created mini-apps"
+              data-prompt="“Keep all my custom mini-apps”"
+              data-detail="My Mini-Apps · 6 apps ready">My Apps</button>
+    </div>
   </div>
-</div>
+</section>
 
 <section id="how" class="band">
   <div class="wrap">
-    <div class="section-head">
-      <h2>How it works</h2>
-      <p>No templates to fill in and nothing to set up. You describe it, Poof makes it.</p>
+    <div class="how-head">
+      <h2>One sentence in.<br>A real app out.</h2>
+      <p>No templates to fill in and nothing to configure. Say or type what you need, and Poof makes it ready to use.</p>
     </div>
-    <ol class="steps">
-      <li>
-        <span class="num">Step 1</span>
-        <h3>Describe it</h3>
-        <p>Type or say what you need, in your own words.</p>
-        <div class="phone"><img src="img/prompt.jpg" width="598" height="1300" loading="lazy" alt="Typing “Split this receipt by who ordered what” into Poof."></div>
+    <ol class="gallery-3d">
+      <li class="gallery-item">
+        <div class="vignette-stage">
+          <div class="phone-3d">
+            <span class="p-slice s4"></span><span class="p-slice s2"></span>
+            <div class="p-face">
+              <div class="p-screen"><img src="img/prompt.jpg" width="598" height="1300" alt="Typing a request into Poof"></div>
+              <div class="p-sheen"></div>
+            </div>
+          </div>
+        </div>
+        <div class="vignette-meta">
+          <span class="step-num-quiet">01</span>
+          <div>
+            <h3>Describe it</h3>
+            <p>Type or speak what you need in plain words.</p>
+          </div>
+        </div>
       </li>
-      <li>
-        <span class="num">Step 2</span>
-        <h3>Use it right away</h3>
-        <p>Poof makes the app on your iPhone, ready to use.</p>
-        <div class="phone"><img src="img/focus-timer.jpg" width="598" height="1300" loading="lazy" alt="A focus timer Poof made, counting down 25 minutes of work."></div>
+
+      <li class="gallery-item">
+        <div class="vignette-stage">
+          <div class="phone-3d">
+            <span class="p-slice s4"></span><span class="p-slice s2"></span>
+            <div class="p-face">
+              <div class="p-screen"><img src="img/focus-timer.jpg" width="598" height="1300" alt="Focus timer created by Poof"></div>
+              <div class="p-sheen"></div>
+            </div>
+          </div>
+        </div>
+        <div class="vignette-meta">
+          <span class="step-num-quiet">02</span>
+          <div>
+            <h3>Use it right away</h3>
+            <p>Poof builds a native mini-app on your iPhone in seconds.</p>
+          </div>
+        </div>
       </li>
-      <li>
-        <span class="num">Step 3</span>
-        <h3>Keep it</h3>
-        <p>Every app you make is saved in My Apps for next time.</p>
-        <div class="phone"><img src="img/my-apps.jpg" width="598" height="1300" loading="lazy" alt="My Apps in Poof, listing Water, Focus Timer, Habits and example apps."></div>
+
+      <li class="gallery-item">
+        <div class="vignette-stage">
+          <div class="phone-3d">
+            <span class="p-slice s4"></span><span class="p-slice s2"></span>
+            <div class="p-face">
+              <div class="p-screen"><img src="img/my-apps.jpg" width="598" height="1300" alt="My Apps shelf listing created mini-apps"></div>
+              <div class="p-sheen"></div>
+            </div>
+          </div>
+        </div>
+        <div class="vignette-meta">
+          <span class="step-num-quiet">03</span>
+          <div>
+            <h3>Keep your shelf</h3>
+            <p>Every app you make stays saved in My Apps for next time.</p>
+          </div>
+        </div>
       </li>
     </ol>
   </div>
 </section>
 
 <section id="examples">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Things you can ask for</h2>
-      <p>Everyday helpers, not big projects. A few ideas to start with.</p>
+  <div class="wrap examples-split">
+    <div class="examples-lead">
+      <h2>Everyday helpers,<br>not big projects.</h2>
+      <p>Start from any sentence—whether you want to log a habit, split a bill, or use your camera.</p>
+      <div class="blocks-3d-stage" data-tilt-scope>
+        <img src="img/3d-blocks.png" width="768" height="768" alt="3D translucent Liquid Glass app tiles for water, timers, receipts, and creations">
+      </div>
     </div>
-    <div class="examples">
-      <div>
+
+    <div class="prompt-index">
+      <div class="prompt-group">
         <h3>Track</h3>
-        <ul><li>“A water log with a reminder”</li><li>“Habits with streaks”</li><li>“When did I last water each plant?”</li></ul>
+        <ul>
+          <li>“A water log with a reminder”</li>
+          <li>“Habits with streaks”</li>
+          <li>“When did I last water each plant?”</li>
+        </ul>
       </div>
-      <div>
+      <div class="prompt-group">
         <h3>Work it out</h3>
-        <ul><li>“Split this receipt by who ordered what”</li><li>“Who owes what after the trip”</li><li>“Cost per mile for my road trip”</li></ul>
+        <ul>
+          <li>“Split this receipt by who ordered what”</li>
+          <li>“Who owes what after the trip”</li>
+          <li>“Cost per mile for my road trip”</li>
+        </ul>
       </div>
-      <div>
-        <h3>Camera and sensors</h3>
-        <ul><li>“Count the coins in this photo”</li><li>“Count my squats with the camera”</li><li>“Tell me when the baby cries”</li></ul>
+      <div class="prompt-group">
+        <h3>Camera &amp; sensors</h3>
+        <ul>
+          <li>“Count the coins in this photo”</li>
+          <li>“Count my squats with the camera”</li>
+          <li>“Tell me when the baby cries”</li>
+        </ul>
       </div>
-      <div>
-        <h3>Plan and play</h3>
-        <ul><li>“A focus timer, 25 on and 5 off”</li><li>“A packing list for the beach”</li><li>“Keep score for game night”</li></ul>
+      <div class="prompt-group">
+        <h3>Plan &amp; play</h3>
+        <ul>
+          <li>“A focus timer, 25 on and 5 off”</li>
+          <li>“A packing list for the beach”</li>
+          <li>“Keep score for game night”</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap split">
-    <div class="phone"><img src="img/water.jpg" width="598" height="1300" loading="lazy" alt="A water log Poof made, showing today's total and a one-tap button to log more."></div>
-    <div>
-      <div class="section-head" style="margin-bottom:40px">
-        <h2>Works like the rest of your iPhone</h2>
-        <p>The apps you make aren't stuck inside Poof.</p>
+<section id="features" class="band">
+  <div class="wrap features-split">
+    <div class="water-3d-stage" data-tilt-scope>
+      <div class="phone-3d">
+        <div class="p-shadow"></div>
+        <span class="p-slice s5"></span><span class="p-slice s4"></span><span class="p-slice s3"></span><span class="p-slice s2"></span><span class="p-slice s1"></span>
+        <div class="p-face">
+          <div class="p-screen"><img src="img/water.jpg" width="598" height="1300" alt="Water tracker mini-app with one-tap logging"></div>
+          <div class="p-sheen"></div>
+        </div>
       </div>
-      <dl class="features">
-        <div><dt>Siri</dt><dd>Say “Log water in Poof” without opening anything.</dd></div>
-        <div><dt>Widgets</dt><dd>See today's total or your streak on your Home Screen.</dd></div>
-        <div><dt>Lock Screen</dt><dd>Timers and rides keep counting on your Lock Screen.</dd></div>
-        <div><dt>Apple Health</dt><dd>Read and save steps, sleep, water and more, after you allow it.</dd></div>
-        <div><dt>Change it by asking</dt><dd>Want it different? For many apps, just tell Poof.</dd></div>
-        <div><dt>Share with a friend</dt><dd>Send an app by AirDrop or Messages. Your entries stay with you.</dd></div>
+      <div class="glass-hud health-hud">
+        <span class="health-dot" aria-hidden="true"></span>
+        <span>Syncing to Apple Health</span>
+      </div>
+    </div>
+
+    <div class="spec-copy">
+      <h2>Works like the rest of your iPhone.</h2>
+      <p class="spec-sub">The apps you make aren't trapped inside Poof.</p>
+      <dl class="spec-list">
+        <div class="spec-item"><dt>Siri</dt><dd>Say “Log water in Poof” without opening anything.</dd></div>
+        <div class="spec-item"><dt>Widgets</dt><dd>See today's total or your streak on your Home Screen.</dd></div>
+        <div class="spec-item"><dt>Lock Screen</dt><dd>Timers and rides keep counting with Live Activities.</dd></div>
+        <div class="spec-item"><dt>Apple Health</dt><dd>Read and save steps, sleep, water and more, after you allow it.</dd></div>
+        <div class="spec-item"><dt>Change it by asking</dt><dd>Want it different? For many apps, just tell Poof in your own words.</dd></div>
+        <div class="spec-item"><dt>Share with a friend</dt><dd>Send an app by AirDrop or Messages. Your entries stay with you.</dd></div>
       </dl>
     </div>
   </div>
 </section>
 
-<section id="privacy">
-  <div class="wrap privacy">
-    <div>
-      <h2>What you put in your apps stays on your iPhone.</h2>
-      <p>Poof makes your apps on your iPhone with Apple Intelligence. There's no account to create and nothing to sign in to.</p>
-      <p><a href="privacy.html">Read the privacy policy ›</a></p>
+<section id="privacy" class="privacy-keynote">
+  <div class="privacy-dome" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="privacy-stage">
+      <div class="vault-3d" data-tilt-scope>
+        <img src="img/3d-vault.png" width="768" height="768" alt="3D crystal sphere protecting the Poof cloud with an emerald security padlock shield">
+      </div>
+      <div class="privacy-copy">
+        <h2>What you put in your apps stays on your iPhone.</h2>
+        <p>Poof makes your apps on your iPhone with Apple Intelligence. There's no account to create and nothing to sign in to.</p>
+        <a class="privacy-link" href="privacy.html">Read the privacy policy →</a>
+      </div>
     </div>
-    <ul class="facts">
-      <li><svg aria-hidden="true"><use href="#check"/></svg>No accounts</li>
-      <li><svg aria-hidden="true"><use href="#check"/></svg>No ads</li>
-      <li><svg aria-hidden="true"><use href="#check"/></svg>No tracking</li>
-      <li><svg aria-hidden="true"><use href="#check"/></svg>No data collected</li>
-    </ul>
+
+    <div class="commit-bar">
+      <div class="commit-cell">
+        <strong>No accounts</strong>
+        <span>Open Poof and start building right away.</span>
+      </div>
+      <div class="commit-cell">
+        <strong>No ads</strong>
+        <span>Clean mini-apps with zero distractions.</span>
+      </div>
+      <div class="commit-cell">
+        <strong>No tracking</strong>
+        <span>No analytics SDKs or user profiling.</span>
+      </div>
+      <div class="commit-cell">
+        <strong>No data collected</strong>
+        <span>Your entries stay private on your iPhone.</span>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="pricing" class="band">
   <div class="wrap">
-    <div class="section-head">
-      <h2>Pricing</h2>
-      <p>Poof is free to try. Poof Pro is $19.99, paid once, with no subscription.</p>
+    <div class="pricing-head">
+      <h2>Free to try. Pay once.</h2>
+      <p>No subscription, ever. Upgrade once with Poof Pro and share it with your family.</p>
     </div>
-    <div class="plans">
-      <div class="plan">
+    <div class="passes">
+      <div class="pass ceramic">
         <h3>Poof</h3>
-        <p class="price">Free</p>
+        <div class="price pass-price">Free</div>
+        <p class="pass-desc">Everything you need to start making mini-apps.</p>
         <ul>
-          <li>Keep 3 apps you make</li>
-          <li>Example apps to start with</li>
-          <li>Widgets, Siri and Apple Health</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Keep 3 apps you make</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Example apps to start with</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Widgets, Siri &amp; Apple Health</li>
         </ul>
+        <a class="pass-btn subtle" href="https://apps.apple.com/app/id6826961087">Download Free</a>
       </div>
-      <div class="plan pro">
+
+      <div class="pass obsidian">
         <h3>Poof Pro</h3>
-        <p class="price">$19.99<span>one time</span></p>
+        <div class="price pass-price">$19.99<span>one time</span></div>
+        <p class="pass-desc">Build and keep an unlimited library of your own apps.</p>
         <ul>
-          <li>Keep as many apps as you make</li>
-          <li>Everything in Poof</li>
-          <li>Works with Family Sharing</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Keep as many apps as you make</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Everything in Poof</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Works with Family Sharing</li>
         </ul>
+        <a class="pass-btn bright" href="https://apps.apple.com/app/id6826961087">Get Poof on the App Store</a>
       </div>
     </div>
   </div>
 </section>
 
-<div class="closing">
+<section class="closing">
   <div class="wrap">
-    <img src="img/icon.png" width="512" height="512" alt="">
+    <div class="closing-cloud" aria-hidden="true">
+      <img src="img/3d-cloud.png" width="768" height="768" alt="">
+    </div>
     <h2>What do you need today?</h2>
-    <div class="cta">
-      <a class="badge" href="https://apps.apple.com/app/id6826961087" aria-label="Download on the App Store">
-        <svg aria-hidden="true"><use href="#apple"/></svg>
+    <p class="closing-sub">Say it, and Poof makes it.</p>
+    <div class="hero-actions">
+      <a class="store-badge" href="https://apps.apple.com/app/id6826961087" aria-label="Download on the App Store">
+        <svg aria-hidden="true"><use href="#i-apple"/></svg>
         <span><small>Download on the</small><b>App Store</b></span>
       </a>
     </div>
     <p class="fineprint">Needs iOS 26 or later. Making apps from your own words needs Apple Intelligence on a supported iPhone; without it, Poof makes apps from its built-in designs. Poof is an AI, so it can make mistakes. Double-check anything important.</p>
   </div>
-</div>
+</section>
 
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="wrap">
-    <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="mailto:ronnysmerino@gmail.com">Contact</a></nav>
-    <span>© 2026 Ronny Sánchez Merino</span>
+    <div class="footer-brand">
+      <img src="img/apple-touch-icon.png" width="22" height="22" alt="">
+      <span>© 2026 Ronny Sánchez Merino</span>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:ronnysmerino@gmail.com">Contact</a>
+    </nav>
   </div>
 </footer>
 
+<script>
+(() => {
+  const tabs = document.querySelectorAll('.dock-tab');
+  const screenImg = document.getElementById('hero-screen-img');
+  const mainPhone = document.getElementById('hero-main-phone');
+  const promptEl = document.getElementById('hud-prompt-text');
+  const detailEl = document.getElementById('hud-detail-text');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      if (tab.getAttribute('aria-selected') === 'true') return;
+      tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+      tab.setAttribute('aria-selected', 'true');
+      screenImg.classList.add('is-switching');
+      mainPhone.classList.add('is-pulse');
+      setTimeout(() => {
+        screenImg.src = tab.dataset.img;
+        screenImg.alt = tab.dataset.alt;
+        promptEl.textContent = tab.dataset.prompt;
+        detailEl.textContent = tab.dataset.detail;
+        screenImg.classList.remove('is-switching');
+      }, 150);
+      setTimeout(() => mainPhone.classList.remove('is-pulse'), 360);
+    });
+  });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(pointer: fine)').matches) return;
+
+  const stage = document.getElementById('hero-stage');
+  const scene = document.getElementById('hero-scene');
+  if (stage && scene) {
+    stage.addEventListener('pointermove', e => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      scene.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
+      scene.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg');
+    });
+    stage.addEventListener('pointerleave', () => {
+      scene.style.setProperty('--ry', '0deg');
+      scene.style.setProperty('--rx', '0deg');
+    });
+  }
+
+  document.querySelectorAll('[data-tilt-scope]').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty('--ry', (x * 12).toFixed(2) + 'deg');
+      el.style.setProperty('--rx', (-y * 9).toFixed(2) + 'deg');
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.setProperty('--ry', '0deg');
+      el.style.setProperty('--rx', '0deg');
+    });
+  });
+})();
+</script>
 </body>
 </html>

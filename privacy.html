@@ -2,57 +2,243 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f9f9fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06070a" media="(prefers-color-scheme: dark)">
+<title>Poof – Privacy Policy</title>
+<meta name="description" content="Poof privacy policy. No accounts, no ads, no analytics, and your apps and entries stay on your iPhone.">
 <link rel="icon" href="img/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<title>Poof – Privacy Policy</title>
 <style>
-:root{color-scheme:light dark;--bg:#ffffff;--fg:#1d1d1f;--muted:#6e6e73;--accent:#0a66e8;--card:#f5f5f7;--line:#e5e5ea}
-@media (prefers-color-scheme:dark){:root{--bg:#000000;--fg:#f5f5f7;--muted:#a1a1a6;--accent:#4b9bff;--card:#1c1c1e;--line:#2c2c2e}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
-main{max-width:720px;margin:0 auto;padding:48px 22px 64px}
-header{margin-bottom:28px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
-.logo{width:36px;height:36px;border-radius:9px}
-h1{font-size:34px;line-height:1.15;margin:18px 0 6px;letter-spacing:-0.02em}
-h2{font-size:21px;margin:32px 0 8px;letter-spacing:-0.01em}
-p,li{color:var(--fg)}
-.muted{color:var(--muted)}
-a{color:var(--accent)}
-.card{background:var(--card);border-radius:14px;padding:18px 20px;margin:14px 0}
-details{border-top:1px solid var(--line);padding:12px 0}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600}
-summary::-webkit-details-marker{color:var(--muted)}
-footer{margin-top:48px;font-size:14px;color:var(--muted)}
-nav a{margin-right:16px}
+:root{
+  color-scheme:light dark;
+  --bg:#f9f9fb;
+  --surface:#f0f2f6;
+  --card:#ffffff;
+  --fg:#0b0d12;
+  --fg-2:#4e5564;
+  --muted:#767e8f;
+  --line:rgba(11,13,18,.085);
+  --line-strong:rgba(11,13,18,.16);
+  --accent:#0066ff;
+  --accent-hover:#0052d4;
+  --ink-btn:#0b0d12;
+  --ink-btn-fg:#ffffff;
+  --font-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+  --font-text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#06070a;
+    --surface:#0d1017;
+    --card:#131722;
+    --fg:#f5f7fb;
+    --fg-2:#9ea6b8;
+    --muted:#747d91;
+    --line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.18);
+    --accent:#4c9aff;
+    --accent-hover:#73b1ff;
+    --ink-btn:#f5f7fb;
+    --ink-btn-fg:#06070a;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font:16.5px/1.6 var(--font-text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:clip;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--accent);text-decoration:none;transition:color .18s ease,opacity .18s ease}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+h1,h2{
+  margin:0;
+  font-family:var(--font-display);
+  font-weight:700;
+  letter-spacing:-.028em;
+  text-wrap:balance;
+}
+p{margin:0}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.narrow{max-width:740px;margin:0 auto;padding:0 24px}
+.skip{
+  position:absolute;left:-9999px;top:10px;z-index:50;
+  background:var(--fg);color:var(--bg);
+  padding:8px 14px;border-radius:8px;font-size:14px;font-weight:600;
+}
+.skip:focus{left:12px}
+
+/* Sticky Glass Header */
+.site-header{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--line);
+}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--fg);font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.025em}
+.brand:hover{color:var(--fg);opacity:.85}
+.brand img{width:28px;height:28px;border-radius:7px;box-shadow:0 1px 4px rgba(11,13,18,.18)}
+.site-nav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500}
+.site-nav a{color:var(--fg-2)}
+.site-nav a:hover,.site-nav a[aria-current="page"]{color:var(--fg)}
+.site-nav a[aria-current="page"]{font-weight:600}
+.site-nav .nav-dl{
+  background:var(--ink-btn);color:var(--ink-btn-fg);
+  padding:7px 16px;border-radius:999px;font-weight:600;font-size:13.5px;
+  transition:transform .18s ease,opacity .18s ease;
+}
+.site-nav .nav-dl:hover{color:var(--ink-btn-fg);opacity:.88;transform:translateY(-1px)}
+
+/* Main */
+main{padding:64px 0 100px}
+.policy-hero{
+  display:flex;align-items:center;justify-content:space-between;gap:28px;
+  padding-bottom:36px;
+  border-bottom:1px solid var(--line-strong);
+}
+h1{font-size:clamp(36px,5vw,54px);line-height:1.05}
+.effective{font-size:15.5px;color:var(--fg-2);margin-top:12px}
+.vault-badge{
+  width:112px;height:112px;border-radius:26px;flex:none;
+  background:#05070c;border:1px solid rgba(255,255,255,.12);
+  display:grid;place-items:center;padding:10px;
+  box-shadow:0 18px 36px -14px rgba(11,13,18,.35);
+}
+.vault-badge img{width:100%}
+
+.policy-commit{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  padding:24px 0;
+  border-bottom:1px solid var(--line-strong);
+  font-size:14.5px;font-weight:600;color:var(--fg);
+}
+
+.policy-section{padding:28px 0;border-bottom:1px solid var(--line)}
+.policy-section:last-child{border-bottom:none}
+.policy-section h2{font-size:21px;margin-bottom:8px;color:var(--fg)}
+.policy-section p{color:var(--fg-2);font-size:16.5px;line-height:1.65;text-wrap:pretty}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--line);padding:30px 0 44px;font-size:14px;color:var(--muted)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+.footer-brand{display:flex;align-items:center;gap:10px;color:var(--fg-2)}
+.footer-brand img{width:22px;height:22px;border-radius:5px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:10px 24px}
+.site-footer nav a{color:var(--muted);font-weight:500}
+.site-footer nav a:hover{color:var(--fg)}
+
+@media (max-width:680px){
+  .wrap,.narrow{padding:0 20px}
+  .site-nav .opt{display:none}
+  main{padding:42px 0 72px}
+  .vault-badge{width:84px;height:84px;border-radius:20px;padding:7px}
+  .policy-commit{grid-template-columns:1fr 1fr;gap:10px}
+}
 </style>
 </head>
 <body>
-<main>
-<header><a class="brand" href="index.html"><img class="logo" src="img/apple-touch-icon.png" alt=""><strong>Poof</strong></a></header>
-<h1>Privacy Policy</h1>
-<p class="muted">Effective November 2026. The same policy is in the app, under Settings › Privacy Policy.</p>
-<h2>The short version</h2>
-<p>Poof has no accounts, no ads, and no analytics, and we never collect, see, or sell your data. The apps you build, and what you put in them, stay on your iPhone.</p>
-<h2>What you describe</h2>
-<p>Apple Intelligence turns your description into an app. When Apple's Private Cloud Compute is available, Poof may send your description there to use a larger model; Private Cloud Compute is built so a request is used only to answer it and isn't stored or made available to anyone, Apple included. Otherwise it's handled by the model on your iPhone. Features inside your apps, like chat and photo analysis, always run on your iPhone.</p>
-<h2>Permissions</h2>
-<p>Poof asks for the camera, photos, microphone, speech recognition, location, contacts, calendars, reminders, or motion only when you dictate an idea or a mini-app feature needs it, and you can change each one in Settings. What the camera, photos, and microphone capture is processed on your iPhone, and dictation is transcribed on your iPhone too. Poof never records audio to disk and never keeps a copy of your contacts.</p>
-<h2>Faster Understanding</h2>
-<p>On iPhones with Apple Intelligence, Poof downloads a small language model from Apple once, on Wi-Fi unless you tap Download Now. It runs only on your iPhone and helps Poof understand what you ask; nothing you type is sent anywhere. You can turn it off in Settings.</p>
-<h2>Live weather, maps, and exchange rates</h2>
-<p>Mini-apps that show nearby places or weather send the city or location they need to Apple Maps or Apple Weather (WeatherKit), including periodic background forecast refreshes when you set up a weather alert. Currency converter mini-apps fetch daily exchange rates for the requested base currency from ExchangeRate-API's public feed without sending any account, personal, or device identifiers.</p>
-<h2>Apple Health</h2>
-<p>A mini-app reads Apple Health data only after you tap Sync Apple Health, and saves to it only when you log something. Health data stays on your iPhone: Poof doesn't send it anywhere, store it in iCloud, share it, or use it for advertising. Mini-apps that track health are for personal use, not medical advice.</p>
-<h2>Sharing</h2>
-<p>When you share from a mini-app, with a QR code, AirDrop, or another app, it goes only where you send it.</p>
-<h2>Changes and questions</h2>
-<p>If this policy changes, this page will say so. For questions, email <a href="mailto:ronnysmerino@gmail.com">ronnysmerino@gmail.com</a>.</p>
+<a class="skip" href="#main">Skip to content</a>
 
-<footer><nav><a href="index.html">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav><p>© 2026 Ronny Sánchez Merino</p></footer>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/apple-touch-icon.png" width="28" height="28" alt="">Poof</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="opt" href="index.html#how">How it works</a>
+      <a class="opt" href="index.html#examples">Examples</a>
+      <a class="opt" href="support.html">Support</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a class="nav-dl" href="https://apps.apple.com/app/id6826961087">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="narrow">
+    <div class="policy-hero">
+      <div>
+        <h1>Privacy Policy</h1>
+        <p class="effective">Effective November 2026. The same policy is in the app, under Settings › Privacy Policy.</p>
+      </div>
+      <div class="vault-badge" aria-hidden="true">
+        <img src="img/3d-vault.png" width="768" height="768" alt="">
+      </div>
+    </div>
+
+    <div class="policy-commit">
+      <span>No accounts</span>
+      <span>No ads</span>
+      <span>No analytics</span>
+      <span>Stays on iPhone</span>
+    </div>
+
+    <section class="policy-section">
+      <h2>The short version</h2>
+      <p>Poof has no accounts, no ads, and no analytics, and we never collect, see, or sell your data. The apps you build, and what you put in them, stay on your iPhone.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2>What you describe</h2>
+      <p>Apple Intelligence turns your description into an app. When Apple's Private Cloud Compute is available, Poof may send your description there to use a larger model; Private Cloud Compute is built so a request is used only to answer it and isn't stored or made available to anyone, Apple included. Otherwise it's handled by the model on your iPhone. Features inside your apps, like chat and photo analysis, always run on your iPhone.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2>Permissions</h2>
+      <p>Poof asks for the camera, photos, microphone, speech recognition, location, contacts, calendars, reminders, or motion only when you dictate an idea or a mini-app feature needs it, and you can change each one in Settings. What the camera, photos, and microphone capture is processed on your iPhone, and dictation is transcribed on your iPhone too. Poof never records audio to disk and never keeps a copy of your contacts.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2>Faster Understanding</h2>
+      <p>On iPhones with Apple Intelligence, Poof downloads a small language model from Apple once, on Wi-Fi unless you tap Download Now. It runs only on your iPhone and helps Poof understand what you ask; nothing you type is sent anywhere. You can turn it off in Settings.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2>Live weather, maps, and exchange rates</h2>
+      <p>Mini-apps that show nearby places or weather send the city or location they need to Apple Maps or Apple Weather (WeatherKit), including periodic background forecast refreshes when you set up a weather alert. Currency converter mini-apps fetch daily exchange rates for the requested base currency from ExchangeRate-API's public feed without sending any account, personal, or device identifiers.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2>Apple Health</h2>
+      <p>A mini-app reads Apple Health data only after you tap Sync Apple Health, and saves to it only when you log something. Health data stays on your iPhone: Poof doesn't send it anywhere, store it in iCloud, share it, or use it for advertising. Mini-apps that track health are for personal use, not medical advice.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2>Sharing</h2>
+      <p>When you share from a mini-app, with a QR code, AirDrop, or another app, it goes only where you send it.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2>Changes and questions</h2>
+      <p>If this policy changes, this page will say so. For questions, email <a href="mailto:ronnysmerino@gmail.com">ronnysmerino@gmail.com</a>.</p>
+    </section>
+  </div>
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">
+      <img src="img/apple-touch-icon.png" width="22" height="22" alt="">
+      <span>© 2026 Ronny Sánchez Merino</span>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:ronnysmerino@gmail.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+
 </body>
 </html>

@@ -314,7 +314,7 @@ button{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:p
   position:absolute;
   right:18%;top:2px;
   width:186px;
-  transform:translateZ(95px) translate3d(calc(var(--ry) * 1.4px),calc(var(--rx) * -1.4px),0);
+  transform:translateZ(95px);
   pointer-events:none;
   z-index:5;
   animation:float-cloud 6.5s ease-in-out infinite;
@@ -652,6 +652,81 @@ section{padding:116px 0}
 .site-footer nav a{color:var(--muted);font-weight:500}
 .site-footer nav a:hover{color:var(--fg)}
 
+/* Scroll-Following Topic-Reactive Poof Companion */
+.poof-guide{
+  display:none;
+  position:fixed;left:0;top:0;
+  width:186px;height:186px;
+  margin-left:-93px;margin-top:-93px;
+  z-index:25;
+  pointer-events:none;
+  will-change:transform;
+}
+html.has-poof-guide .poof-guide{display:block}
+html.has-poof-guide #poof-hero-anchor,
+html.has-poof-guide #poof-closing-anchor{
+  animation:none;
+  transform:none;
+}
+html.has-poof-guide #poof-hero-anchor img,
+html.has-poof-guide #poof-closing-anchor img{
+  visibility:hidden;
+}
+.poof-stage{
+  position:relative;width:100%;height:100%;
+  perspective:800px;
+  transform-origin:center center;
+  will-change:transform;
+}
+.poof-body{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.poof-body img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  opacity:0;
+  transform:scale(.84) rotateY(-28deg);
+  transition:opacity .38s ease,transform .48s cubic-bezier(.22,1,.36,1);
+  filter:drop-shadow(0 24px 32px rgba(11,13,18,.22));
+}
+@media (prefers-color-scheme:dark){
+  .poof-body img{filter:drop-shadow(0 26px 38px rgba(0,0,0,.7))}
+}
+.poof-guide[data-topic="hero"] .poof-body img[data-pose="hero"],
+.poof-guide[data-topic="how"] .poof-body img[data-pose="how"],
+.poof-guide[data-topic="examples"] .poof-body img[data-pose="examples"],
+.poof-guide[data-topic="features"] .poof-body img[data-pose="features"],
+.poof-guide[data-topic="privacy"] .poof-body img[data-pose="privacy"],
+.poof-guide[data-topic="pricing"] .poof-body img[data-pose="pricing"]{
+  opacity:1;
+  transform:scale(1) rotateY(0deg);
+}
+.poof-caption{
+  position:fixed;left:0;top:0;
+  z-index:26;
+  pointer-events:none;
+  white-space:nowrap;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:11.5px;font-weight:600;letter-spacing:.01em;
+  background:var(--glass-bg);
+  color:var(--fg);
+  border:1px solid var(--glass-ring);
+  -webkit-backdrop-filter:saturate(180%) blur(16px);
+  backdrop-filter:saturate(180%) blur(16px);
+  box-shadow:inset 0 1px 0 var(--glass-border),0 10px 24px -10px rgba(11,13,18,.2);
+  opacity:0;
+  transition:opacity .26s ease;
+  will-change:transform,opacity;
+}
+.poof-caption.is-visible{opacity:1}
+.poof-caption.on-dark{
+  background:rgba(16,20,31,.76);
+  color:#f5f7fb;
+  border-color:rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 28px -10px rgba(0,0,0,.6);
+}
+@media (max-width:767px){
+  .poof-caption{display:none}
+}
+
 /* Keyframes & Motion */
 @keyframes float-cloud{0%,100%{transform:translateZ(95px) translateY(0)}50%{transform:translateZ(95px) translateY(-10px)}}
 @keyframes float-soft{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -774,7 +849,7 @@ section{padding:116px 0}
           </div>
         </div>
 
-        <div class="hero-cloud-3d" aria-hidden="true">
+        <div class="hero-cloud-3d" id="poof-hero-anchor" aria-hidden="true">
           <img src="img/3d-cloud.png" width="768" height="768" alt="">
         </div>
 
@@ -1030,9 +1105,9 @@ section{padding:116px 0}
   </div>
 </section>
 
-<section class="closing">
+<section class="closing" id="closing">
   <div class="wrap">
-    <div class="closing-cloud" aria-hidden="true">
+    <div class="closing-cloud" id="poof-closing-anchor" aria-hidden="true">
       <img src="img/3d-cloud.png" width="768" height="768" alt="">
     </div>
     <h2>What do you need today?</h2>
@@ -1048,6 +1123,20 @@ section{padding:116px 0}
 </section>
 
 </main>
+
+<div class="poof-guide" id="poof-guide" data-topic="hero" aria-hidden="true">
+  <div class="poof-stage" id="poof-stage">
+    <div class="poof-body">
+      <img data-pose="hero" src="img/3d-cloud.png" width="768" height="768" alt="">
+      <img data-pose="how" src="img/poof-make.png" width="512" height="512" alt="">
+      <img data-pose="examples" src="img/poof-ideas.png" width="512" height="512" alt="">
+      <img data-pose="features" src="img/poof-ios.png" width="512" height="512" alt="">
+      <img data-pose="privacy" src="img/poof-privacy.png" width="512" height="512" alt="">
+      <img data-pose="pricing" src="img/poof-pro.png" width="512" height="512" alt="">
+    </div>
+  </div>
+</div>
+<div class="poof-caption" id="poof-caption" aria-hidden="true"></div>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -1123,6 +1212,143 @@ section{padding:116px 0}
       el.style.setProperty('--rx', '0deg');
     });
   });
+})();
+
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const guide = document.getElementById('poof-guide');
+  const stageEl = document.getElementById('poof-stage');
+  const caption = document.getElementById('poof-caption');
+  const heroAnchor = document.getElementById('poof-hero-anchor');
+  const closingAnchor = document.getElementById('poof-closing-anchor');
+  if (!guide || !stageEl || !caption || !heroAnchor || !closingAnchor) return;
+
+  document.documentElement.classList.add('has-poof-guide');
+
+  const BASE = 186;
+  const sections = ['how', 'examples', 'features', 'privacy', 'pricing']
+    .map(id => ({ id, el: document.getElementById(id) }))
+    .filter(s => s.el);
+  const labels = {
+    how: 'Making it',
+    examples: 'Endless ideas',
+    features: 'Native to iOS',
+    privacy: 'Private on-device',
+    pricing: 'Poof Pro',
+  };
+
+  let curX = 0, curY = 0, curScale = 1, curTopic = 'hero', velRot = 0;
+  let lastScrollY = window.scrollY;
+  let initialized = false;
+
+  function computeTarget() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const heroRect = heroAnchor.getBoundingClientRect();
+    const closeRect = closingAnchor.getBoundingClientRect();
+    const heroCenterY = heroRect.top + heroRect.height / 2;
+    const closeCenterY = closeRect.top + closeRect.height / 2;
+
+    // Dock in Hero while the hero cloud anchor sits comfortably inside the viewport
+    if (heroRect.bottom > 110 && heroCenterY > 90 && window.scrollY < 320) {
+      return {
+        x: heroRect.left + heroRect.width / 2,
+        y: heroCenterY,
+        scale: heroRect.width / BASE,
+        topic: 'hero',
+        label: '',
+        dark: false,
+      };
+    }
+
+    // Land smoothly in Closing once the closing cloud rises into view
+    if (closeRect.top < vh * 0.86) {
+      return {
+        x: closeRect.left + closeRect.width / 2,
+        y: closeCenterY,
+        scale: closeRect.width / BASE,
+        topic: 'hero',
+        label: '',
+        dark: false,
+      };
+    }
+
+    // Determine active mid-page section from viewport focus line (~42% down)
+    const focusY = vh * 0.42;
+    let topic = 'how';
+    for (const s of sections) {
+      const r = s.el.getBoundingClientRect();
+      if (r.top <= focusY && r.bottom >= focusY) {
+        topic = s.id;
+        break;
+      }
+      if (r.top <= focusY) topic = s.id;
+    }
+
+    const isDark = topic === 'privacy';
+    if (vw >= 1360) {
+      const map = {
+        how:      { x: vw - 84, y: vh * 0.34, scale: 0.66 },
+        examples: { x: vw - 84, y: vh * 0.58, scale: 0.68 },
+        features: { x: 84,      y: vh * 0.40, scale: 0.66 },
+        privacy:  { x: vw - 84, y: vh * 0.48, scale: 0.70 },
+        pricing:  { x: Math.max(84, (vw - 860) / 2 - 108), y: vh * 0.48, scale: 0.68 },
+      };
+      const wp = map[topic] || map.how;
+      return { x: wp.x, y: wp.y, scale: wp.scale, topic, label: labels[topic] || '', dark: isDark };
+    }
+    if (vw >= 768) {
+      return { x: vw - 76, y: vh - 96, scale: 0.56, topic, label: labels[topic] || '', dark: isDark };
+    }
+    return { x: vw - 52, y: vh - 68, scale: 0.42, topic, label: '', dark: isDark };
+  }
+
+  function tick(now) {
+    const sy = window.scrollY;
+    const dy = sy - lastScrollY;
+    lastScrollY = sy;
+
+    const target = computeTarget();
+    const bob = Math.sin(now * 0.0024) * 5;
+
+    if (!initialized) {
+      curX = target.x;
+      curY = target.y;
+      curScale = target.scale;
+      velRot = 0;
+      initialized = true;
+    } else {
+      curX += (target.x - curX) * 0.14;
+      curY += (target.y - curY) * 0.14;
+      curScale += (target.scale - curScale) * 0.14;
+      const push = Math.max(-14, Math.min(14, dy * 0.32));
+      velRot += (push - velRot) * 0.18;
+      velRot *= 0.88;
+    }
+
+    if (target.topic !== curTopic) {
+      curTopic = target.topic;
+      guide.dataset.topic = curTopic;
+    }
+
+    guide.style.transform = `translate3d(${curX.toFixed(1)}px, ${(curY + bob).toFixed(1)}px, 0)`;
+    stageEl.style.transform = `scale(${curScale.toFixed(3)}) rotate(${velRot.toFixed(2)}deg)`;
+
+    const showCap = Boolean(target.label) && window.innerWidth >= 768;
+    if (showCap) {
+      if (caption.textContent !== target.label) caption.textContent = target.label;
+      caption.classList.add('is-visible');
+      caption.classList.toggle('on-dark', target.dark);
+      const capY = curY + bob + (BASE * curScale) * 0.30;
+      caption.style.transform = `translate3d(${curX.toFixed(1)}px, ${capY.toFixed(1)}px, 0) translateX(-50%)`;
+    } else {
+      caption.classList.remove('is-visible');
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
